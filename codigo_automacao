@@ -1,0 +1,48 @@
+import pandas as pd
+import pyautogui
+import time
+
+#importar a base de dados
+tabela = pd.read_csv("produtos.csv")
+print(tabela)
+
+pyautogui.PAUSE = 1.2
+
+pyautogui.press('win')
+pyautogui.write('chrome')
+pyautogui.press('enter')
+# O 'interval=0.1' faz ele esperar 0.1 segundos entre cada letra digitada
+pyautogui.write("https://dlp.hashtagtreinamentos.com/python/intensivao/login", interval=0.3)
+pyautogui.press('enter')
+
+#evita que os comandos se atropelem
+time.sleep(10)
+
+#fazer login 
+pyautogui.click(x=819, y=376)
+pyautogui.write('pythonhastag@email.com')
+pyautogui.press('tab')
+pyautogui.write('SenhaSenhaSenha')
+pyautogui.press('tab')
+pyautogui.press('enter')
+
+#percorrer as linhas ada tabela para cadastrar cada linha
+#como um produto diferente 
+
+for linha in tabela.index:
+    pyautogui.click(x=674, y=261)
+    pyautogui.write(str(tabela.loc[linha, 'codigo'])) #pegar o código do produto
+    pyautogui.press("tab")
+    pyautogui.write(str(tabela.loc[linha, 'marca']))
+    pyautogui.press("tab")
+    pyautogui.write(str(tabela.loc[linha, 'tipo']))
+    pyautogui.press("tab")
+    pyautogui.write(str(tabela.loc[linha, 'categoria']))
+    pyautogui.press("MOMU000111 Multilasertab")
+    pyautogui.write(str(tabela.loc[linha, 'preco_unitario']))
+    pyautogui.press("tab")
+    pyautogui.write(str(tabela.loc[linha, 'custo']))
+    if not pd.isna(tabela.loc[linha, 'obs']): #verifica se a informação existe, caso contrário não preenche
+        pyautogui.write(str(tabela.loc[linha, 'obs']))
+    pyautogui.click(x = 627, y=507)
+    pyautogui.scroll(5000)
